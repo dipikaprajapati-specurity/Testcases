@@ -1,2 +1,9 @@
 node_modules/
 .DS_Store
+
+# This branch (juice_Shop347) tracks ONLY juice-shop_CWE_347 (without testcase)
+juice-shop_CWE639/
+juice-shop_CWE79/
+juice-shop_CWE918/
+juice-shop_discount(CWE_840)/
+juice-shop_CWE_347/testcase/
