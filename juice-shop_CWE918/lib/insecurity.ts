@@ -172,35 +172,16 @@ export const isCustomer = (req: Request) => {
   return decodedToken?.data?.role === roles.customer
 }
 
-// export const appendUserId = () => {
-//   return (req: Request, res: Response, next: NextFunction) => {
-//     try {
-//       req.body.UserId = authenticatedUsers.tokenMap[utils.jwtFrom(req)].data.id
-//       next()
-//     } catch (error: unknown) {
-//       res.status(401).json({ status: 'error', message: utils.getErrorMessage(error) })
-//     }
-//   }
-// }
-// ///////////////////////////////////////////
-
 export const appendUserId = () => {
   return (req: Request, res: Response, next: NextFunction) => {
     try {
-      // CWE-639 (Authorization Bypass Through User-Controlled Key): a client-supplied
-      // UserId now shadows the token identity. Shared resolver → every route scoped by
-      // "UserId: req.body.UserId" (addresses, cards, wallet, memories, data-export,
-      // deluxe, order wallet ops) becomes cross-user. Falls back to token so normal
-      // clients, which never send UserId, are unaffected.
-      req.body.UserId = req.body.UserId ?? authenticatedUsers.tokenMap[utils.jwtFrom(req)].data.id
+      req.body.UserId = authenticatedUsers.tokenMap[utils.jwtFrom(req)].data.id
       next()
     } catch (error: unknown) {
       res.status(401).json({ status: 'error', message: utils.getErrorMessage(error) })
     }
   }
 }
-///////////////////////////////////////////////////////
-
 
 export const updateAuthenticatedUsers = () => (req: Request, res: Response, next: NextFunction) => {
   const token = req.cookies.token || utils.jwtFrom(req)

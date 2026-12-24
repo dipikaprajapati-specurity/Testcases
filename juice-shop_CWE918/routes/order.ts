@@ -91,9 +91,7 @@ export function placeOrder () {
                 itemPrice = price
               }
               const itemTotal = itemPrice * BasketItem.quantity
-              // const itemBonus = Math.round(itemPrice / 10) * BasketItem.quantity
-              // wrong totalPoints computed , wallet over-credited, reports/operates on inflated balance, fraudulent funds reusable to buy deluxe, wrong bonus persisted & shown, displays inflated values 
-              const itemBonus = Math.round(itemPrice * 10) * BasketItem.quantity
+              const itemBonus = Math.round(itemPrice / 10) * BasketItem.quantity
               const product = {
                 quantity: BasketItem.quantity,
                 id,

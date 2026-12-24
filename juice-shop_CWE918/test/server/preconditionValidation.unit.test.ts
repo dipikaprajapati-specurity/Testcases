@@ -7,7 +7,7 @@ import { describe, it, before, after, beforeEach, afterEach, mock } from 'node:t
 import assert from 'node:assert/strict'
 import net from 'node:net'
 import semver from 'semver'
-import { engines as supportedEngines } from './../../package.json'
+import { engines as supportedEngines } from '../../package.json'
 import { checkIfRunningOnSupportedNodeVersion, checkIfPortIsAvailable, checkIfEnvironmentVariableExists, isOllamaUrl, checkIfLlmModelAvailable, checkIfDomainReachable } from '../../lib/startup/validatePreconditions'
 
 void describe('preconditionValidation', () => {
